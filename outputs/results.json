@@ -1,0 +1,569 @@
+{
+  "data_quality": {
+    "rows_loaded": 155952,
+    "duplicates_dropped": 0,
+    "invalid_rows_dropped": 0,
+    "rows_clean": 155952
+  },
+  "model_2025_test": {
+    "train_years": "2018 to 2024",
+    "test_year": 2025,
+    "scores": {
+      "v2_latest_level": {
+        "mape_pct": 2.41,
+        "mae_gw": 0.74,
+        "bias_gw": 0.42
+      },
+      "v2_without_temperature": {
+        "mape_pct": 3.19,
+        "mae_gw": 0.99,
+        "bias_gw": 0.45
+      },
+      "v1_straight_line_trend": {
+        "mape_pct": 5.24,
+        "mae_gw": 1.58,
+        "bias_gw": 1.57
+      },
+      "seasonal_naive": {
+        "mape_pct": 3.76,
+        "mae_gw": 1.18,
+        "bias_gw": 0.43
+      }
+    },
+    "gw_per_heating_degree_day": 0.348,
+    "gw_per_cooling_degree_day": 0.301,
+    "bank_holiday_gw": -2.98,
+    "sunday_vs_monday_gw": -3.41,
+    "yearly_levels_gw": {
+      "2018": 0.0,
+      "2019": -0.77,
+      "2020": -1.94,
+      "2021": -1.41,
+      "2022": -2.99,
+      "2023": -3.67,
+      "2024": -3.19
+    }
+  },
+  "model_2026_check": {
+    "train_years": "2018 to 2025",
+    "scores": {
+      "v2_latest_level": {
+        "mape_pct": 2.11,
+        "mae_gw": 0.65,
+        "bias_gw": 0.35
+      },
+      "v2_without_temperature": {
+        "mape_pct": 3.05,
+        "mae_gw": 0.95,
+        "bias_gw": 0.45
+      },
+      "v1_straight_line_trend": {
+        "mape_pct": 5.64,
+        "mae_gw": 1.7,
+        "bias_gw": 1.7
+      },
+      "seasonal_naive": {
+        "mape_pct": 3.37,
+        "mae_gw": 1.04,
+        "bias_gw": 0.47
+      }
+    }
+  },
+  "base_2025": {
+    "underlying_twh": 264.9,
+    "peak_gw": 48.1
+  },
+  "scenarios_2030": [
+    {
+      "scenario": "Ten Year Outlook",
+      "demand_2030_twh": 295.9,
+      "change_twh": 31.0,
+      "peak_2030_gw": 54.3,
+      "EVs change (TWh)": 14.8,
+      "Data centres change (TWh)": 8.0,
+      "Electric heating change (TWh)": 6.7,
+      "Hydrogen electrolysis change (TWh)": 1.3,
+      "Everything else change (TWh)": 0.2,
+      "data_centres_2030_twh": 12.6
+    },
+    {
+      "scenario": "Holistic Transition",
+      "demand_2030_twh": 313.3,
+      "change_twh": 48.4,
+      "peak_2030_gw": 55.3,
+      "EVs change (TWh)": 23.2,
+      "Data centres change (TWh)": 13.5,
+      "Electric heating change (TWh)": 3.7,
+      "Hydrogen electrolysis change (TWh)": 3.8,
+      "Everything else change (TWh)": 4.2,
+      "data_centres_2030_twh": 22.8
+    },
+    {
+      "scenario": "Electric Engagement",
+      "demand_2030_twh": 318.0,
+      "change_twh": 53.1,
+      "peak_2030_gw": 56.0,
+      "EVs change (TWh)": 22.9,
+      "Data centres change (TWh)": 15.4,
+      "Electric heating change (TWh)": 4.3,
+      "Hydrogen electrolysis change (TWh)": 3.5,
+      "Everything else change (TWh)": 7.0,
+      "data_centres_2030_twh": 24.7
+    },
+    {
+      "scenario": "Falling Behind",
+      "demand_2030_twh": 293.4,
+      "change_twh": 28.5,
+      "peak_2030_gw": 52.4,
+      "EVs change (TWh)": 14.7,
+      "Data centres change (TWh)": 5.2,
+      "Electric heating change (TWh)": 2.4,
+      "Hydrogen electrolysis change (TWh)": 0.5,
+      "Everything else change (TWh)": 5.8,
+      "data_centres_2030_twh": 13.2
+    }
+  ],
+  "representative_days": {
+    "Cold, still winter weekday": "2025-01-22",
+    "Windy winter weekday": "2025-12-09",
+    "Sunny summer Sunday": "2025-05-11"
+  },
+  "dispatch": [
+    {
+      "day": "Cold, still winter weekday",
+      "scenario": "Ten Year Outlook",
+      "gas": "Low gas (60p/therm)",
+      "avg_price": 68.3,
+      "demand_weighted_price": 69.0,
+      "min_price": 61.4,
+      "max_price": 74.0,
+      "gas_share_pct": 65.4,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Cold, still winter weekday",
+      "scenario": "Ten Year Outlook",
+      "gas": "Central gas (80p/therm)",
+      "avg_price": 81.1,
+      "demand_weighted_price": 81.7,
+      "min_price": 74.0,
+      "max_price": 88.4,
+      "gas_share_pct": 65.4,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Cold, still winter weekday",
+      "scenario": "Ten Year Outlook",
+      "gas": "High gas (120p/therm)",
+      "avg_price": 105.3,
+      "demand_weighted_price": 106.0,
+      "min_price": 99.3,
+      "max_price": 109.3,
+      "gas_share_pct": 62.3,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Cold, still winter weekday",
+      "scenario": "Holistic Transition",
+      "gas": "Low gas (60p/therm)",
+      "avg_price": 80.1,
+      "demand_weighted_price": 81.0,
+      "min_price": 71.4,
+      "max_price": 87.9,
+      "gas_share_pct": 53.1,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Cold, still winter weekday",
+      "scenario": "Holistic Transition",
+      "gas": "Central gas (80p/therm)",
+      "avg_price": 89.6,
+      "demand_weighted_price": 90.2,
+      "min_price": 84.0,
+      "max_price": 99.7,
+      "gas_share_pct": 52.4,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Cold, still winter weekday",
+      "scenario": "Holistic Transition",
+      "gas": "High gas (120p/therm)",
+      "avg_price": 114.1,
+      "demand_weighted_price": 114.7,
+      "min_price": 109.3,
+      "max_price": 128.4,
+      "gas_share_pct": 52.4,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Cold, still winter weekday",
+      "scenario": "Electric Engagement",
+      "gas": "Low gas (60p/therm)",
+      "avg_price": 75.1,
+      "demand_weighted_price": 75.6,
+      "min_price": 71.4,
+      "max_price": 85.4,
+      "gas_share_pct": 56.6,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Cold, still winter weekday",
+      "scenario": "Electric Engagement",
+      "gas": "Central gas (80p/therm)",
+      "avg_price": 85.3,
+      "demand_weighted_price": 85.5,
+      "min_price": 75.4,
+      "max_price": 90.0,
+      "gas_share_pct": 56.6,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Cold, still winter weekday",
+      "scenario": "Electric Engagement",
+      "gas": "High gas (120p/therm)",
+      "avg_price": 106.3,
+      "demand_weighted_price": 106.9,
+      "min_price": 99.3,
+      "max_price": 117.1,
+      "gas_share_pct": 54.7,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Cold, still winter weekday",
+      "scenario": "Falling Behind",
+      "gas": "Low gas (60p/therm)",
+      "avg_price": 66.8,
+      "demand_weighted_price": 67.4,
+      "min_price": 61.4,
+      "max_price": 71.4,
+      "gas_share_pct": 73.7,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Cold, still winter weekday",
+      "scenario": "Falling Behind",
+      "gas": "Central gas (80p/therm)",
+      "avg_price": 79.4,
+      "demand_weighted_price": 80.1,
+      "min_price": 74.0,
+      "max_price": 84.0,
+      "gas_share_pct": 73.7,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Cold, still winter weekday",
+      "scenario": "Falling Behind",
+      "gas": "High gas (120p/therm)",
+      "avg_price": 100.3,
+      "demand_weighted_price": 100.5,
+      "min_price": 99.3,
+      "max_price": 109.3,
+      "gas_share_pct": 66.4,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Windy winter weekday",
+      "scenario": "Ten Year Outlook",
+      "gas": "Low gas (60p/therm)",
+      "avg_price": 7.2,
+      "demand_weighted_price": 7.3,
+      "min_price": 5.0,
+      "max_price": 10.0,
+      "gas_share_pct": 0.0,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Windy winter weekday",
+      "scenario": "Ten Year Outlook",
+      "gas": "Central gas (80p/therm)",
+      "avg_price": 7.2,
+      "demand_weighted_price": 7.3,
+      "min_price": 5.0,
+      "max_price": 10.0,
+      "gas_share_pct": 0.0,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Windy winter weekday",
+      "scenario": "Ten Year Outlook",
+      "gas": "High gas (120p/therm)",
+      "avg_price": 7.2,
+      "demand_weighted_price": 7.3,
+      "min_price": 5.0,
+      "max_price": 10.0,
+      "gas_share_pct": 0.0,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Windy winter weekday",
+      "scenario": "Holistic Transition",
+      "gas": "Low gas (60p/therm)",
+      "avg_price": 0.5,
+      "demand_weighted_price": 0.5,
+      "min_price": 0.1,
+      "max_price": 4.4,
+      "gas_share_pct": 0.0,
+      "curtailed_gwh": 288.7,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Windy winter weekday",
+      "scenario": "Holistic Transition",
+      "gas": "Central gas (80p/therm)",
+      "avg_price": 0.5,
+      "demand_weighted_price": 0.5,
+      "min_price": 0.1,
+      "max_price": 4.4,
+      "gas_share_pct": 0.0,
+      "curtailed_gwh": 288.7,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Windy winter weekday",
+      "scenario": "Holistic Transition",
+      "gas": "High gas (120p/therm)",
+      "avg_price": 0.5,
+      "demand_weighted_price": 0.5,
+      "min_price": 0.1,
+      "max_price": 4.4,
+      "gas_share_pct": 0.0,
+      "curtailed_gwh": 288.7,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Windy winter weekday",
+      "scenario": "Electric Engagement",
+      "gas": "Low gas (60p/therm)",
+      "avg_price": 0.5,
+      "demand_weighted_price": 0.5,
+      "min_price": 0.1,
+      "max_price": 4.4,
+      "gas_share_pct": 0.0,
+      "curtailed_gwh": 290.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Windy winter weekday",
+      "scenario": "Electric Engagement",
+      "gas": "Central gas (80p/therm)",
+      "avg_price": 0.5,
+      "demand_weighted_price": 0.5,
+      "min_price": 0.1,
+      "max_price": 4.4,
+      "gas_share_pct": 0.0,
+      "curtailed_gwh": 290.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Windy winter weekday",
+      "scenario": "Electric Engagement",
+      "gas": "High gas (120p/therm)",
+      "avg_price": 0.5,
+      "demand_weighted_price": 0.5,
+      "min_price": 0.1,
+      "max_price": 4.4,
+      "gas_share_pct": 0.0,
+      "curtailed_gwh": 290.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Windy winter weekday",
+      "scenario": "Falling Behind",
+      "gas": "Low gas (60p/therm)",
+      "avg_price": 6.7,
+      "demand_weighted_price": 6.7,
+      "min_price": 5.0,
+      "max_price": 10.0,
+      "gas_share_pct": 0.0,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Windy winter weekday",
+      "scenario": "Falling Behind",
+      "gas": "Central gas (80p/therm)",
+      "avg_price": 6.7,
+      "demand_weighted_price": 6.7,
+      "min_price": 5.0,
+      "max_price": 10.0,
+      "gas_share_pct": 0.0,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Windy winter weekday",
+      "scenario": "Falling Behind",
+      "gas": "High gas (120p/therm)",
+      "avg_price": 6.7,
+      "demand_weighted_price": 6.7,
+      "min_price": 5.0,
+      "max_price": 10.0,
+      "gas_share_pct": 0.0,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Sunny summer Sunday",
+      "scenario": "Ten Year Outlook",
+      "gas": "Low gas (60p/therm)",
+      "avg_price": 55.1,
+      "demand_weighted_price": 54.4,
+      "min_price": 42.5,
+      "max_price": 61.4,
+      "gas_share_pct": 7.8,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Sunny summer Sunday",
+      "scenario": "Ten Year Outlook",
+      "gas": "Central gas (80p/therm)",
+      "avg_price": 66.7,
+      "demand_weighted_price": 65.9,
+      "min_price": 52.0,
+      "max_price": 74.0,
+      "gas_share_pct": 7.8,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Sunny summer Sunday",
+      "scenario": "Ten Year Outlook",
+      "gas": "High gas (120p/therm)",
+      "avg_price": 81.3,
+      "demand_weighted_price": 80.5,
+      "min_price": 64.0,
+      "max_price": 90.0,
+      "gas_share_pct": 0.0,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Sunny summer Sunday",
+      "scenario": "Holistic Transition",
+      "gas": "Low gas (60p/therm)",
+      "avg_price": 48.1,
+      "demand_weighted_price": 46.9,
+      "min_price": 20.0,
+      "max_price": 61.4,
+      "gas_share_pct": 3.3,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Sunny summer Sunday",
+      "scenario": "Holistic Transition",
+      "gas": "Central gas (80p/therm)",
+      "avg_price": 56.9,
+      "demand_weighted_price": 55.3,
+      "min_price": 20.0,
+      "max_price": 74.0,
+      "gas_share_pct": 3.3,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Sunny summer Sunday",
+      "scenario": "Holistic Transition",
+      "gas": "High gas (120p/therm)",
+      "avg_price": 68.0,
+      "demand_weighted_price": 65.9,
+      "min_price": 20.0,
+      "max_price": 90.0,
+      "gas_share_pct": 0.0,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Sunny summer Sunday",
+      "scenario": "Electric Engagement",
+      "gas": "Low gas (60p/therm)",
+      "avg_price": 46.9,
+      "demand_weighted_price": 45.6,
+      "min_price": 20.0,
+      "max_price": 61.4,
+      "gas_share_pct": 1.9,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Sunny summer Sunday",
+      "scenario": "Electric Engagement",
+      "gas": "Central gas (80p/therm)",
+      "avg_price": 55.3,
+      "demand_weighted_price": 53.6,
+      "min_price": 20.0,
+      "max_price": 74.0,
+      "gas_share_pct": 1.9,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Sunny summer Sunday",
+      "scenario": "Electric Engagement",
+      "gas": "High gas (120p/therm)",
+      "avg_price": 66.0,
+      "demand_weighted_price": 63.8,
+      "min_price": 20.0,
+      "max_price": 90.0,
+      "gas_share_pct": 0.0,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Sunny summer Sunday",
+      "scenario": "Falling Behind",
+      "gas": "Low gas (60p/therm)",
+      "avg_price": 58.6,
+      "demand_weighted_price": 58.3,
+      "min_price": 50.2,
+      "max_price": 61.4,
+      "gas_share_pct": 13.9,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Sunny summer Sunday",
+      "scenario": "Falling Behind",
+      "gas": "Central gas (80p/therm)",
+      "avg_price": 70.8,
+      "demand_weighted_price": 70.5,
+      "min_price": 61.4,
+      "max_price": 74.0,
+      "gas_share_pct": 13.9,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    },
+    {
+      "day": "Sunny summer Sunday",
+      "scenario": "Falling Behind",
+      "gas": "High gas (120p/therm)",
+      "avg_price": 94.4,
+      "demand_weighted_price": 93.9,
+      "min_price": 83.6,
+      "max_price": 99.3,
+      "gas_share_pct": 3.9,
+      "curtailed_gwh": 0.0,
+      "unserved_gwh": 0.0
+    }
+  ],
+  "marginal_costs_central_gas": {
+    "Gas CCGT": 74.0,
+    "Gas peakers": 105.9
+  }
+}

@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+.pytest_cache/
+# Raw downloads are large and re-created by scripts/download_data.py
+data/raw/demand_*.csv
+data/raw/weather/

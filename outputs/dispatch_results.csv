@@ -1,0 +1,37 @@
+day,scenario,gas,avg_price,demand_weighted_price,min_price,max_price,gas_share_pct,curtailed_gwh,unserved_gwh
+"Cold, still winter weekday",Ten Year Outlook,Low gas (60p/therm),68.3,69.0,61.4,74.0,65.4,0.0,0.0
+"Cold, still winter weekday",Ten Year Outlook,Central gas (80p/therm),81.1,81.7,74.0,88.4,65.4,0.0,0.0
+"Cold, still winter weekday",Ten Year Outlook,High gas (120p/therm),105.3,106.0,99.3,109.3,62.3,0.0,0.0
+"Cold, still winter weekday",Holistic Transition,Low gas (60p/therm),80.1,81.0,71.4,87.9,53.1,0.0,0.0
+"Cold, still winter weekday",Holistic Transition,Central gas (80p/therm),89.6,90.2,84.0,99.7,52.4,0.0,0.0
+"Cold, still winter weekday",Holistic Transition,High gas (120p/therm),114.1,114.7,109.3,128.4,52.4,0.0,0.0
+"Cold, still winter weekday",Electric Engagement,Low gas (60p/therm),75.1,75.6,71.4,85.4,56.6,0.0,0.0
+"Cold, still winter weekday",Electric Engagement,Central gas (80p/therm),85.3,85.5,75.4,90.0,56.6,0.0,0.0
+"Cold, still winter weekday",Electric Engagement,High gas (120p/therm),106.3,106.9,99.3,117.1,54.7,0.0,0.0
+"Cold, still winter weekday",Falling Behind,Low gas (60p/therm),66.8,67.4,61.4,71.4,73.7,0.0,0.0
+"Cold, still winter weekday",Falling Behind,Central gas (80p/therm),79.4,80.1,74.0,84.0,73.7,0.0,0.0
+"Cold, still winter weekday",Falling Behind,High gas (120p/therm),100.3,100.5,99.3,109.3,66.4,0.0,0.0
+Windy winter weekday,Ten Year Outlook,Low gas (60p/therm),7.2,7.3,5.0,10.0,0.0,0.0,0.0
+Windy winter weekday,Ten Year Outlook,Central gas (80p/therm),7.2,7.3,5.0,10.0,0.0,0.0,0.0
+Windy winter weekday,Ten Year Outlook,High gas (120p/therm),7.2,7.3,5.0,10.0,0.0,0.0,0.0
+Windy winter weekday,Holistic Transition,Low gas (60p/therm),0.5,0.5,0.1,4.4,0.0,288.7,0.0
+Windy winter weekday,Holistic Transition,Central gas (80p/therm),0.5,0.5,0.1,4.4,0.0,288.7,0.0
+Windy winter weekday,Holistic Transition,High gas (120p/therm),0.5,0.5,0.1,4.4,0.0,288.7,0.0
+Windy winter weekday,Electric Engagement,Low gas (60p/therm),0.5,0.5,0.1,4.4,0.0,290.0,0.0
+Windy winter weekday,Electric Engagement,Central gas (80p/therm),0.5,0.5,0.1,4.4,0.0,290.0,0.0
+Windy winter weekday,Electric Engagement,High gas (120p/therm),0.5,0.5,0.1,4.4,0.0,290.0,0.0
+Windy winter weekday,Falling Behind,Low gas (60p/therm),6.7,6.7,5.0,10.0,0.0,0.0,0.0
+Windy winter weekday,Falling Behind,Central gas (80p/therm),6.7,6.7,5.0,10.0,0.0,0.0,0.0
+Windy winter weekday,Falling Behind,High gas (120p/therm),6.7,6.7,5.0,10.0,0.0,0.0,0.0
+Sunny summer Sunday,Ten Year Outlook,Low gas (60p/therm),55.1,54.4,42.5,61.4,7.8,0.0,0.0
+Sunny summer Sunday,Ten Year Outlook,Central gas (80p/therm),66.7,65.9,52.0,74.0,7.8,0.0,0.0
+Sunny summer Sunday,Ten Year Outlook,High gas (120p/therm),81.3,80.5,64.0,90.0,0.0,0.0,0.0
+Sunny summer Sunday,Holistic Transition,Low gas (60p/therm),48.1,46.9,20.0,61.4,3.3,0.0,0.0
+Sunny summer Sunday,Holistic Transition,Central gas (80p/therm),56.9,55.3,20.0,74.0,3.3,0.0,0.0
+Sunny summer Sunday,Holistic Transition,High gas (120p/therm),68.0,65.9,20.0,90.0,0.0,0.0,0.0
+Sunny summer Sunday,Electric Engagement,Low gas (60p/therm),46.9,45.6,20.0,61.4,1.9,0.0,0.0
+Sunny summer Sunday,Electric Engagement,Central gas (80p/therm),55.3,53.6,20.0,74.0,1.9,0.0,0.0
+Sunny summer Sunday,Electric Engagement,High gas (120p/therm),66.0,63.8,20.0,90.0,0.0,0.0,0.0
+Sunny summer Sunday,Falling Behind,Low gas (60p/therm),58.6,58.3,50.2,61.4,13.9,0.0,0.0
+Sunny summer Sunday,Falling Behind,Central gas (80p/therm),70.8,70.5,61.4,74.0,13.9,0.0,0.0
+Sunny summer Sunday,Falling Behind,High gas (120p/therm),94.4,93.9,83.6,99.3,3.9,0.0,0.0

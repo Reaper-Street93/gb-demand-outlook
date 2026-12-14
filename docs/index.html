@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GB Demand Outlook 2030</title>
+<style>
+  :root { --ink:#1f2933; --muted:#616e7c; --line:#e4e7eb; --accent:#0b7a75; --warm:#c05621; --bg:#fbfbfa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:980px; margin:0 auto; padding:40px 22px 80px; }
+  h1 { font-size:30px; line-height:1.2; margin:0 0 8px; letter-spacing:-0.01em; }
+  h2 { font-size:20px; margin:44px 0 10px; }
+  p.lede { color:var(--muted); font-size:17px; margin:0 0 6px; max-width:760px; }
+  .byline { color:var(--muted); font-size:13px; }
+  .byline a, a { color:var(--accent); }
+  .findings { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-top:26px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px; }
+  .card .big { font-size:26px; font-weight:650; color:var(--accent); line-height:1.1; }
+  .card .small { color:var(--muted); font-size:13px; margin-top:6px; }
+  table { border-collapse:collapse; width:100%; background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:14px; }
+  th, td { padding:8px 10px; text-align:right; border-bottom:1px solid var(--line); }
+  th:first-child, td:first-child { text-align:left; }
+  th { background:#f3f4f6; font-weight:600; font-size:13px; }
+  tr.best td { font-weight:650; }
+  .charts { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .charts img { width:100%; background:#fff; border:1px solid var(--line); border-radius:10px; }
+  .charts img.wide { grid-column:1 / -1; }
+  .controls { display:flex; flex-wrap:wrap; gap:12px; margin:12px 0; }
+  label { font-size:13px; color:var(--muted); display:flex; flex-direction:column; gap:4px; }
+  select { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; min-width:220px; }
+  #chart { background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px; }
+  .legend { display:flex; flex-wrap:wrap; gap:10px 16px; font-size:12px; color:var(--muted); margin:8px 4px 0; }
+  .legend span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; background:var(--c); vertical-align:-1px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-top:12px; }
+  .note { color:var(--muted); font-size:13px; }
+  ul.tight li { margin-bottom:6px; }
+  @media (max-width:700px) { .charts { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>GB Demand Outlook 2030</h1>
+  <p class="lede">How much electricity will Great Britain use in 2030, what is driving the change, and what does that mean for prices on the days that matter most?</p>
+  <p class="byline">A personal project by Sebastian Barclay, built with Python and Claude Code from public NESO and Open-Meteo data. <a href="https://github.com/Reaper-Street93/gb-demand-outlook">Code, method and tests on GitHub</a>. Not investment advice: the cost inputs are illustrative.</p>
+
+  <div class="findings" id="findings"></div>
+
+  <h2>1. Forecasting daily demand</h2>
+  <p>A linear regression on temperature, day of week, bank holidays and time of year, trained on 2018 to 2024 and scored once on 2025. The first version assumed demand would keep falling in a straight line and missed badly, because demand stopped falling. Giving each year its own level fixed it, and the leftover under-forecast is itself the signal: demand is now rising.</p>
+  <table id="scores"></table>
+  <div class="charts" style="margin-top:14px">
+    <img class="wide" src="forecast_2025.png" alt="2025 daily demand, actual against forecast">
+    <img src="temperature.png" alt="Scatter of daily demand against temperature">
+    <img src="levels.png" alt="Weather-adjusted demand level by year">
+  </div>
+
+  <h2>2. Four views of 2030</h2>
+  <p>Start from what GB actually used in 2025, half-hour by half-hour (265 TWh of underlying demand), then add the change each NESO scenario expects by 2030 for electric vehicles, data centres, electric heating and hydrogen electrolysis.</p>
+  <table id="scenarios"></table>
+  <p class="note">EV charging is shaped mostly overnight, heating follows cold weather, data centres and electrolysis run flat. NESO's two publications differ on data-centre demand: 12.6 TWh in 2030 in the 2026 Ten Year Outlook against 22.8 TWh in FES 2025 Holistic Transition.</p>
+
+  <h2>3. What sets the price? A linear programming dispatch model</h2>
+  <p>For three real 2025 days, the model finds the cheapest way to meet each scenario's 2030 demand every half-hour, using that day's actual wind and sun, NESO's 2030 capacities, batteries and long-duration storage, and interconnectors. The price is the shadow price of the "supply equals demand" constraint: the cost of serving one more MWh.</p>
+  <div class="controls">
+    <label>Day<select id="day"></select></label>
+    <label>Scenario<select id="scenario"></select></label>
+    <label>Gas price<select id="gas"></select></label>
+  </div>
+  <div id="chart"></div>
+  <div class="legend" id="legend"></div>
+  <div class="stats" id="stats"></div>
+
+  <h2>Method and limits</h2>
+  <ul class="tight">
+    <li><b>Data.</b> 155,952 half-hours of NESO demand (2018 to Nov 2026). Embedded wind and solar are added back to transmission demand to get underlying demand. Temperatures are weighted by population across 6 cities.</li>
+    <li><b>Cleaning.</b> NESO used three date formats over the years. A "guess the format" parser silently swapped day and month for 2025 dates, so each format is now parsed explicitly and tested.</li>
+    <li><b>One node, no network.</b> The dispatch model treats GB as a single copper plate. Real curtailment is higher because of transmission constraints between Scotland and England, which is exactly why grid modelling matters.</li>
+    <li><b>Simple inputs.</b> Gas, carbon, biomass and import costs are round illustrative numbers in one file. Offshore wind is scaled from onshore output. No plant outages, ramp limits or start-up costs.</li>
+    <li><b>Scenario changes, not totals.</b> NESO's demand definitions differ from the half-hourly data, so only the 2025 to 2030 change is taken from each scenario.</li>
+  </ul>
+</main>
+<script src="data.js"></script>
+<script>
+const D = window.GBDO, S = D.summary;
+const fmt = (x, d=1) => Number(x).toFixed(d);
+const COLOURS = { "Nuclear":"#9aa5b1", "Biomass":"#8d6e63", "Waste and other":"#b8a68f", "Hydro":"#4fa3c7",
+  "Onshore wind":"#5fb49c", "Offshore wind":"#2f8f83", "Solar":"#f2c14e", "Storage":"#7e57c2",
+  "Imports":"#c3a3d9", "Gas CCGT":"#e07b39", "Gas peakers":"#b23a48",
+  "Storage charging":"#b39ddb", "Exports":"#cfd8dc" };
+const ORDER = ["Nuclear","Biomass","Waste and other","Hydro","Onshore wind","Offshore wind","Solar","Storage","Imports","Gas CCGT","Gas peakers"];
+
+// Findings cards
+const sc = S.scenarios_2030, m = S.model_2025_test.scores;
+const lo = Math.min(...sc.map(r => r.change_twh)), hi = Math.max(...sc.map(r => r.change_twh));
+const pk = sc.map(r => r.peak_2030_gw);
+const cold = S.dispatch.filter(r => r.day.startsWith("Cold") && r.gas.startsWith("Central"));
+const windy = S.dispatch.find(r => r.day.startsWith("Windy") && r.scenario === "Holistic Transition" && r.gas.startsWith("Central"));
+document.getElementById("findings").innerHTML = [
+  [`${fmt(m.v2_latest_level.mape_pct)}%`, `average daily error on 2025, a year the model never saw (naive baseline ${fmt(m.seasonal_naive.mape_pct)}%)`],
+  [`+${fmt(lo,0)} to +${fmt(hi,0)} TWh`, `more demand in 2030 than 2025 across NESO's views, led by electric vehicles and data centres`],
+  [`${fmt(S.base_2025.peak_gw)} → ${fmt(Math.min(...pk))} to ${fmt(Math.max(...pk))} GW`, `peak half-hour demand, 2025 to 2030, using 2025's weather`],
+  [`£${fmt(Math.min(...cold.map(r=>r.avg_price)),0)} to £${fmt(Math.max(...cold.map(r=>r.avg_price)),0)}/MWh`, `on a cold, still winter day in 2030, gas still sets the price, while a windy day curtails ${fmt(windy.curtailed_gwh,0)} GWh and prices fall to about zero`],
+].map(([b, s]) => `<div class="card"><div class="big">${b}</div><div class="small">${s}</div></div>`).join("");
+
+// Score table
+const names = { v2_latest_level:"Model v2: latest level", v2_without_temperature:"v2 without temperature",
+  seasonal_naive:"Naive: same day last year", v1_straight_line_trend:"Model v1: straight-line trend" };
+document.getElementById("scores").innerHTML = "<tr><th>2025 test</th><th>Average error</th><th>Average miss (GW)</th><th>Bias (GW)</th></tr>" +
+  Object.entries(names).map(([k, n]) => `<tr class="${k==='v2_latest_level'?'best':''}"><td>${n}</td><td>${fmt(m[k].mape_pct,2)}%</td><td>${fmt(m[k].mae_gw,2)}</td><td>${m[k].bias_gw>0?'+':''}${fmt(m[k].bias_gw,2)}</td></tr>`).join("");
+
+// Scenario table
+document.getElementById("scenarios").innerHTML = "<tr><th>NESO scenario</th><th>2030 demand (TWh)</th><th>Change</th><th>EVs</th><th>Data centres</th><th>Heating</th><th>Electrolysis</th><th>Other</th><th>Peak (GW)</th></tr>" +
+  sc.map(r => `<tr><td>${r.scenario}</td><td>${fmt(r.demand_2030_twh)}</td><td>+${fmt(r.change_twh)}</td><td>${fmt(r["EVs change (TWh)"])}</td><td>${fmt(r["Data centres change (TWh)"])}</td><td>${fmt(r["Electric heating change (TWh)"])}</td><td>${fmt(r["Hydrogen electrolysis change (TWh)"])}</td><td>${fmt(r["Everything else change (TWh)"])}</td><td>${fmt(r.peak_2030_gw)}</td></tr>`).join("");
+
+// Dispatch explorer
+const sel = id => document.getElementById(id);
+const fill = (id, items, pick) => { sel(id).innerHTML = items.map(v => `<option${v===pick?' selected':''}>${v}</option>`).join(""); sel(id).onchange = draw; };
+fill("day", Object.keys(D.days), Object.keys(D.days)[0]);
+fill("scenario", D.scenarios, "Holistic Transition");
+fill("gas", D.gas_cases, D.gas_cases[1]);
+
+function draw() {
+  const day = D.days[sel("day").value], run = day.runs[`${sel("scenario").value}|${sel("gas").value}`];
+  const n = run.price.length, W = 940, H = 360, L = 48, R = 52, T = 14, B = 30, w = W - L - R, h = H - T - B;
+  const series = {};
+  ORDER.forEach(k => { series[k] = k === "Storage" ? run.storage_discharge_gw : (run.mix_gw[k] || new Array(n).fill(0)); });
+  // Power going into storage or abroad is drawn below zero, so supply above the line always equals demand.
+  const below = { "Storage charging": run.storage_charge_gw, "Exports": run.exports_gw };
+  const top = Math.max(...run.demand_gw, ...series.Nuclear.map((_, i) => ORDER.reduce((s, k) => s + series[k][i], 0))) * 1.08;
+  const bottom = Math.min(0, ...run.storage_charge_gw.map((v, i) => -(v + run.exports_gw[i]))) * 1.1;
+  const pmax = Math.max(120, ...run.price) * 1.05;
+  const x = i => L + (i / (n - 1)) * w, y = v => T + h - ((v - bottom) / (top - bottom)) * h, yp = v => T + h - (v / pmax) * h;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Generation mix and price">`;
+  for (let g = Math.ceil(bottom / 10) * 10; g <= top; g += 10) svg += `<line x1="${L}" x2="${W-R}" y1="${y(g)}" y2="${y(g)}" stroke="${g===0?'#9aa5b1':'#eef0f2'}"/><text x="${L-6}" y="${y(g)+4}" font-size="11" text-anchor="end" fill="#7b8794">${g}</text>`;
+  const band = (s, base, sign, colour, name) => {
+    const edge = s.map((v, i) => base[i] + sign * v);
+    const pts = edge.map((v, i) => `${x(i)},${y(v)}`).concat(base.map((v, i) => `${x(i)},${y(v)}`).reverse());
+    svg += `<polygon points="${pts.join(" ")}" fill="${colour}" opacity="0.9"><title>${name}</title></polygon>`;
+    return edge;
+  };
+  let base = new Array(n).fill(0);
+  ORDER.forEach(k => { if (Math.max(...series[k]) >= 0.01) base = band(series[k], base, 1, COLOURS[k], k); });
+  let under = new Array(n).fill(0);
+  Object.entries(below).forEach(([k, s]) => { if (Math.max(...s) >= 0.01) under = band(s, under, -1, COLOURS[k], k); });
+  svg += `<polyline points="${run.demand_gw.map((v, i) => `${x(i)},${y(v)}`).join(" ")}" fill="none" stroke="#1f2933" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+  svg += `<polyline points="${run.price.map((v, i) => `${x(i)},${yp(v)}`).join(" ")}" fill="none" stroke="#c05621" stroke-width="2.4"/>`;
+  for (let p = 0; p <= pmax; p += 40) svg += `<text x="${W-R+6}" y="${yp(p)+4}" font-size="11" fill="#c05621">£${p}</text>`;
+  [0, 12, 24, 36, 47].forEach(i => svg += `<text x="${x(i)}" y="${H-8}" font-size="11" text-anchor="middle" fill="#7b8794">${String(Math.floor(i/2)).padStart(2,"0")}:${i%2?"30":"00"}</text>`);
+  svg += `<text x="${L}" y="${T-2}" font-size="11" fill="#7b8794">GW</text></svg>`;
+  sel("chart").innerHTML = svg;
+  sel("legend").innerHTML = ORDER.filter(k => Math.max(...series[k]) >= 0.01).concat(Object.keys(below).filter(k => Math.max(...below[k]) >= 0.01).map(k => k + " (below zero)"))
+      .map(k => `<span style="--c:${COLOURS[k.replace(" (below zero)", "")]}">${k}</span>`).join("") +
+    `<span style="--c:#1f2933">Demand (dashed)</span><span style="--c:#c05621">Price, £/MWh (right axis)</span>`;
+  const avg = run.price.reduce((a, b) => a + b, 0) / n;
+  const gas = (run.mix_gw["Gas CCGT"].reduce((a,b)=>a+b,0) + run.mix_gw["Gas peakers"].reduce((a,b)=>a+b,0)) / run.demand_gw.reduce((a,b)=>a+b,0) * 100;
+  sel("stats").innerHTML = [
+    [`£${fmt(avg)}`, "average price"], [`£${fmt(Math.min(...run.price))} to £${fmt(Math.max(...run.price))}`, "price range"],
+    [`${fmt(gas,0)}%`, "of demand met by gas"], [`${day.date}`, `real 2025 day: ${day.temp_c}°C, wind at ${Math.round(day.wind_cf*100)}% of capacity`],
+  ].map(([b, s]) => `<div class="card"><div class="big" style="font-size:20px">${b}</div><div class="small">${s}</div></div>`).join("");
+}
+draw();
+</script>
+</body>
+</html>
